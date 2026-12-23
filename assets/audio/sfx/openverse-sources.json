@@ -1,0 +1,624 @@
+[
+  {
+    "id": "b7ae7822-8ec5-4a82-b6f8-d539b51caa61",
+    "title": "Swipe Whoosh",
+    "indexed_on": "2024-05-21T15:00:07.873258Z",
+    "foreign_landing_url": "https://freesound.org/people/qubodup/sounds/60007",
+    "url": "https://cdn.freesound.org/previews/60/60007_71257-hq.mp3",
+    "creator": "qubodup",
+    "creator_url": "https://freesound.org/people/qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "freesound",
+    "source": "freesound",
+    "category": null,
+    "genres": null,
+    "filesize": 12211,
+    "filetype": "mp3",
+    "tags": [
+      {
+        "name": "air",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "attack",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "bamboo",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "cut",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "domain",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "flup",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "h2",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "luft",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "public",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "public-domain",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "punch",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "stick",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swash",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swhish",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swing",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swipe",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swish",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swoosh",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swosh",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "weapon",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "whip",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "whoosh",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "wind",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "wisch",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "wish",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "woosh",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "zoom",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "zoom-h2",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      }
+    ],
+    "alt_files": [
+      {
+        "url": "https://freesound.org/apiv2/sounds/60007/download/",
+        "bit_rate": 0,
+        "filesize": 73109,
+        "filetype": "flac",
+        "sample_rate": 44100
+      }
+    ],
+    "attribution": "\"Swipe Whoosh\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "fields_matched": [
+      "description",
+      "title",
+      "tags.name"
+    ],
+    "mature": false,
+    "audio_set": {
+      "title": "Free Whoosh Sound Pack",
+      "foreign_landing_url": "https://freesound.org/apiv2/packs/12143/",
+      "creator": "qubodup",
+      "creator_url": "https://freesound.org/people/qubodup/",
+      "url": null,
+      "filesize": null,
+      "filetype": null
+    },
+    "duration": 0.275,
+    "bit_rate": 128000,
+    "sample_rate": null,
+    "thumbnail": null,
+    "detail_url": "https://api.openverse.org/v1/audio/b7ae7822-8ec5-4a82-b6f8-d539b51caa61/",
+    "related_url": "https://api.openverse.org/v1/audio/b7ae7822-8ec5-4a82-b6f8-d539b51caa61/related/",
+    "waveform": "https://api.openverse.org/v1/audio/b7ae7822-8ec5-4a82-b6f8-d539b51caa61/waveform/",
+    "unstable__sensitivity": [],
+    "localName": "swipe",
+    "localSource": "assets/audio/sfx/source/swipe.mp3",
+    "prepared": "assets/audio/sfx/swipe.wav",
+    "sourceTrimStart": 0.015,
+    "peakOffset": 0.0441875,
+    "processing": "Mono 48kHz PCM; leading/trailing silence trimmed; peak normalized to -6dBFS; 3ms attack/30ms release edge fades; boom tail capped at 1.35s."
+  },
+  {
+    "id": "f1dc6045-7965-41de-87f8-4731d2583fd2",
+    "title": "Swosh swoosh whoosh air sound, free, high quality",
+    "indexed_on": "2024-05-21T15:00:07.873258Z",
+    "foreign_landing_url": "https://freesound.org/people/qubodup/sounds/60026",
+    "url": "https://cdn.freesound.org/previews/60/60026_71257-hq.mp3",
+    "creator": "qubodup",
+    "creator_url": "https://freesound.org/people/qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "freesound",
+    "source": "freesound",
+    "category": null,
+    "genres": null,
+    "filesize": 13358,
+    "filetype": "mp3",
+    "tags": [
+      {
+        "name": "air",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "attack",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "bamboo",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "cut",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "domain",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "flup",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "h2",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "luft",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "public",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "public-domain",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "punch",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "stick",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swash",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swhish",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swing",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swish",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swoosh",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "swosh",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "weapon",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "whip",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "whoosh",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "wind",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "wisch",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "wish",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "woosh",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "zoom",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "zoom-h2",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      }
+    ],
+    "alt_files": [
+      {
+        "url": "https://freesound.org/apiv2/sounds/60026/download/",
+        "bit_rate": 0,
+        "filesize": 85326,
+        "filetype": "flac",
+        "sample_rate": 44100
+      }
+    ],
+    "attribution": "\"Swosh swoosh whoosh air sound, free, high quality\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "fields_matched": [
+      "description",
+      "title",
+      "tags.name"
+    ],
+    "mature": false,
+    "audio_set": {
+      "title": "Free Whoosh Sound Pack",
+      "foreign_landing_url": "https://freesound.org/apiv2/packs/12143/",
+      "creator": "qubodup",
+      "creator_url": "https://freesound.org/people/qubodup/",
+      "url": null,
+      "filesize": null,
+      "filetype": null
+    },
+    "duration": 0.4851666666666667,
+    "bit_rate": 128000,
+    "sample_rate": null,
+    "thumbnail": null,
+    "detail_url": "https://api.openverse.org/v1/audio/f1dc6045-7965-41de-87f8-4731d2583fd2/",
+    "related_url": "https://api.openverse.org/v1/audio/f1dc6045-7965-41de-87f8-4731d2583fd2/related/",
+    "waveform": "https://api.openverse.org/v1/audio/f1dc6045-7965-41de-87f8-4731d2583fd2/waveform/",
+    "unstable__sensitivity": [],
+    "localName": "air",
+    "localSource": "assets/audio/sfx/source/air.mp3",
+    "prepared": "assets/audio/sfx/air.wav",
+    "sourceTrimStart": 0.005,
+    "peakOffset": 0.065125,
+    "processing": "Mono 48kHz PCM; leading/trailing silence trimmed; peak normalized to -6dBFS; 3ms attack/30ms release edge fades; boom tail capped at 1.35s."
+  },
+  {
+    "id": "7b1f829e-4a99-41bc-9b65-50e39c074751",
+    "title": "Pop 2",
+    "indexed_on": "2024-05-21T15:00:07.873258Z",
+    "foreign_landing_url": "https://freesound.org/people/greenvwbeetle/sounds/244654",
+    "url": "https://cdn.freesound.org/previews/244/244654_3624044-hq.mp3",
+    "creator": "greenvwbeetle",
+    "creator_url": "https://freesound.org/people/greenvwbeetle",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "freesound",
+    "source": "freesound",
+    "category": null,
+    "genres": null,
+    "filesize": 6158,
+    "filetype": "mp3",
+    "tags": [
+      {
+        "name": "Pop",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "Popping",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "pop",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      }
+    ],
+    "alt_files": [
+      {
+        "url": "https://freesound.org/apiv2/sounds/244654/download/",
+        "bit_rate": 0,
+        "filesize": 12641,
+        "filetype": "flac",
+        "sample_rate": 44100
+      }
+    ],
+    "attribution": "\"Pop 2\" by greenvwbeetle is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "fields_matched": [
+      "description",
+      "title",
+      "tags.name"
+    ],
+    "mature": false,
+    "audio_set": {
+      "title": "Pops",
+      "foreign_landing_url": "https://freesound.org/apiv2/packs/15081/",
+      "creator": "greenvwbeetle",
+      "creator_url": "https://freesound.org/people/greenvwbeetle/",
+      "url": null,
+      "filesize": null,
+      "filetype": null
+    },
+    "duration": 0.095,
+    "bit_rate": 128000,
+    "sample_rate": null,
+    "thumbnail": null,
+    "detail_url": "https://api.openverse.org/v1/audio/7b1f829e-4a99-41bc-9b65-50e39c074751/",
+    "related_url": "https://api.openverse.org/v1/audio/7b1f829e-4a99-41bc-9b65-50e39c074751/related/",
+    "waveform": "https://api.openverse.org/v1/audio/7b1f829e-4a99-41bc-9b65-50e39c074751/waveform/",
+    "unstable__sensitivity": [],
+    "localName": "pop",
+    "localSource": "assets/audio/sfx/source/pop.mp3",
+    "prepared": "assets/audio/sfx/pop.wav",
+    "sourceTrimStart": 0.02,
+    "peakOffset": 0.0205,
+    "processing": "Mono 48kHz PCM; leading/trailing silence trimmed; peak normalized to -6dBFS; 3ms attack/30ms release edge fades; boom tail capped at 1.35s."
+  },
+  {
+    "id": "3290f0e3-a217-48c9-bafb-06401b961c21",
+    "title": "Camera Shutter",
+    "indexed_on": "2024-05-21T15:00:07.873258Z",
+    "foreign_landing_url": "https://freesound.org/people/roachpowder/sounds/170229",
+    "url": "https://cdn.freesound.org/previews/170/170229_3133582-hq.mp3",
+    "creator": "roachpowder",
+    "creator_url": "https://freesound.org/people/roachpowder",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "freesound",
+    "source": "freesound",
+    "category": null,
+    "genres": null,
+    "filesize": 9707,
+    "filetype": "mp3",
+    "tags": [
+      {
+        "name": "Camera",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "Camera-Shutter",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "Shutter",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      }
+    ],
+    "alt_files": [
+      {
+        "url": "https://freesound.org/apiv2/sounds/170229/download/",
+        "bit_rate": 0,
+        "filesize": 26734,
+        "filetype": "aiff",
+        "sample_rate": 44100
+      }
+    ],
+    "attribution": "\"Camera Shutter\" by roachpowder is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "fields_matched": [
+      "description",
+      "title",
+      "tags.name"
+    ],
+    "mature": false,
+    "audio_set": null,
+    "duration": 0.2953125,
+    "bit_rate": 128000,
+    "sample_rate": null,
+    "thumbnail": null,
+    "detail_url": "https://api.openverse.org/v1/audio/3290f0e3-a217-48c9-bafb-06401b961c21/",
+    "related_url": "https://api.openverse.org/v1/audio/3290f0e3-a217-48c9-bafb-06401b961c21/related/",
+    "waveform": "https://api.openverse.org/v1/audio/3290f0e3-a217-48c9-bafb-06401b961c21/waveform/",
+    "unstable__sensitivity": [],
+    "localName": "shutter",
+    "localSource": "assets/audio/sfx/source/shutter.mp3",
+    "prepared": "assets/audio/sfx/shutter.wav",
+    "sourceTrimStart": 0.0,
+    "peakOffset": 0.10954166666666666,
+    "processing": "Mono 48kHz PCM; leading/trailing silence trimmed; peak normalized to -6dBFS; 3ms attack/30ms release edge fades; boom tail capped at 1.35s."
+  },
+  {
+    "id": "4c99d7d3-4987-46f3-9637-bfd9b4cc66b9",
+    "title": "BOOM IMPACT 2",
+    "indexed_on": "2024-05-21T15:00:07.873258Z",
+    "foreign_landing_url": "https://freesound.org/people/XHALE303/sounds/535592",
+    "url": "https://cdn.freesound.org/previews/535/535592_9015615-hq.mp3",
+    "creator": "XHALE303",
+    "creator_url": "https://freesound.org/people/XHALE303",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "freesound",
+    "source": "freesound",
+    "category": null,
+    "genres": null,
+    "filesize": 48480,
+    "filetype": "mp3",
+    "tags": [
+      {
+        "name": "boom",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "dark",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "design",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "explosion",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "gamescore",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      },
+      {
+        "name": "impact",
+        "accuracy": null,
+        "unstable__provider": "freesound"
+      }
+    ],
+    "alt_files": [
+      {
+        "url": "https://freesound.org/apiv2/sounds/535592/download/",
+        "bit_rate": 180000,
+        "filesize": 45154,
+        "filetype": "mp3",
+        "sample_rate": 48000
+      }
+    ],
+    "attribution": "\"BOOM IMPACT 2\" by XHALE303 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "fields_matched": [
+      "description",
+      "title",
+      "tags.name"
+    ],
+    "mature": false,
+    "audio_set": {
+      "title": "SINGLE DRUMS & HITS",
+      "foreign_landing_url": "https://freesound.org/apiv2/packs/30187/",
+      "creator": "XHALE303",
+      "creator_url": "https://freesound.org/people/XHALE303/",
+      "url": null,
+      "filesize": null,
+      "filetype": null
+    },
+    "duration": 1.35,
+    "bit_rate": 128000,
+    "sample_rate": null,
+    "thumbnail": null,
+    "detail_url": "https://api.openverse.org/v1/audio/4c99d7d3-4987-46f3-9637-bfd9b4cc66b9/",
+    "related_url": "https://api.openverse.org/v1/audio/4c99d7d3-4987-46f3-9637-bfd9b4cc66b9/related/",
+    "waveform": "https://api.openverse.org/v1/audio/4c99d7d3-4987-46f3-9637-bfd9b4cc66b9/waveform/",
+    "unstable__sensitivity": [],
+    "localName": "boom",
+    "localSource": "assets/audio/sfx/source/boom.mp3",
+    "prepared": "assets/audio/sfx/boom.wav",
+    "sourceTrimStart": 0.0,
+    "peakOffset": 0.29110416666666666,
+    "processing": "Mono 48kHz PCM; leading/trailing silence trimmed; peak normalized to -6dBFS; 3ms attack/30ms release edge fades; boom tail capped at 1.35s."
+  }
+]

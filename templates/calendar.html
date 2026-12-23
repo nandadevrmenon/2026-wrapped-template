@@ -1,0 +1,61 @@
+<template>
+<div id="calendar-scene" data-composition-id="calendar" data-width="1920" data-height="1080" data-duration="4.916666666666667">
+<style>
+@font-face{font-family:'Recap Sans';src:url('../assets/fonts/inter-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+#calendar-scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#f5f5ee}
+#calendar-art{display:block;width:100%;height:100%;font-family:'Recap Sans',sans-serif;font-weight:400}
+#calendar-art text{font-variant-numeric:tabular-nums;text-anchor:middle;dominant-baseline:central}
+#calendar-art .date{font-size:48px;fill:#262722}
+#calendar-art .neighbor{fill:#85877e}
+#calendar-art .weekday{font-size:24px;fill:#7b7e73}
+#calendar-art .month-label{font-size:44px;fill:#44473e;text-anchor:start}
+#calendar-art .year-label{font-size:26px;fill:#878b7f;text-anchor:start}
+#calendar-art .active-date{fill:#fffaf2}
+</style>
+<svg id="calendar-art" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow="true" aria-label="December {{YEAR}} calendar with liquid date marker">
+<defs><clipPath id="calendar-blob-clip"><path id="calendar-clip-path"/></clipPath></defs>
+<rect width="1920" height="1080" fill="#f5f5ee"/>
+<g id="calendar-world" data-layout-allow-overflow="true"></g>
+<path id="calendar-blob" fill="{{ACCENT}}" data-layout-allow-occlusion="true"/>
+<g clip-path="url(#calendar-blob-clip)" data-layout-ignore="true"><g id="calendar-white-dates"></g></g>
+</svg>
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg', world=document.getElementById('calendar-world'), white=document.getElementById('calendar-white-dates'), blob=document.getElementById('calendar-blob'), clip=document.getElementById('calendar-clip-path');
+const AX=960, AY=730, DX=186, DY=128, R=43, DURATION=4.916666666666667;
+const schedule=[{at:0.32,duration:0.59},{at:1,duration:0.59},{at:1.68,duration:0.59},{at:2.36,duration:0.65}];
+const pastel={7:'#dce8df',9:'#d8e6f0',15:'#f2e7bf',18:'#efdbd6',20:'#dce8df',24:'#d8e6f0'};
+const events={2:'#b8797f',3:'#828f6f',7:'#708b78',9:'#7e95ae',11:'#b7797d',15:'#a68b43',18:'#b7797d',20:'#758d70',24:'#819bad',28:'#bd9c5e'};
+function node(tag,attrs,text,parent=world){const el=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=text;parent.appendChild(el);return el;}
+node('text',{x:0,y:-152,class:'month-label'},'December');
+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach((label,i)=>node('text',{x:i*DX,y:-87,class:'weekday','data-layout-ignore':'true'},label));
+const year={{YEAR}}, offset=new Date(Date.UTC(year,11,1)).getUTCDay();
+for(let index=0;index<42;index++){
+const value=index-offset+1,day=value<1?30+value:value>31?value-31:value,current=value>=1&&value<=31,x=(index%7)*DX,y=Math.floor(index/7)*DY;
+if(current&&pastel[day])node('rect',{x:x-41,y:y-41,width:82,height:82,rx:11,fill:pastel[day]});
+node('text',{x,y,class:current?'date':'date neighbor','data-layout-allow-occlusion':'true','data-layout-allow-overlap':'true'},day);
+if(current&&events[day])node('circle',{cx:x,cy:y+49,r:3.2,fill:events[day]});
+node('text',{x,y,class:'date active-date'},day,white);
+}
+const clamp=v=>Math.max(0,Math.min(1,v)), smoother=p=>p*p*p*(p*(p*6-15)+10),spring=window.RecapMotion.spring;
+function stateAt(time){
+let progress=0,stretch=0,lean=0,settle=0;
+schedule.forEach(s=>{const p=clamp((time-s.at)/s.duration);progress+=spring(p,0.70);if(p>0&&p<1){stretch=Math.pow(Math.sin(Math.PI*p),1.25);lean=Math.sin(2*Math.PI*p)*stretch;}const after=time-(s.at+s.duration);if(after>=0&&after<0.14)settle+=Math.sin(after/0.14*Math.PI*2)*Math.exp(-after*25)*0.075;});
+const dayIndex=offset+26,step=Math.min(3,Math.floor(progress)),p=progress-step,a=dayIndex+step,b=a+1;
+return{focusX:((a%7)+(b%7-a%7)*p)*DX,focusY:(Math.floor(a/7)+(Math.floor(b/7)-Math.floor(a/7))*p)*DY,zoom:1+0.9*spring(clamp((time-3.23)/0.94),0.74),stretch,lean,settle};
+}
+function blobPath(s){
+const pts=[],rx=R*s.zoom*(1+0.48*s.stretch+s.settle),ry=R*s.zoom/(1+0.20*s.stretch+s.settle);
+for(let i=0;i<64;i++){const a=i/64*Math.PI*2,belly=1+0.095*s.lean*Math.cos(a)+0.028*s.stretch*Math.cos(3*a);pts.push([Math.cos(a)*rx*belly,Math.sin(a)*ry*belly]);}
+const cx=pts.reduce((a,p)=>a+p[0],0)/pts.length,cy=pts.reduce((a,p)=>a+p[1],0)/pts.length;
+return pts.map((p,i)=>(i?'L':'M')+(AX+p[0]-cx).toFixed(3)+','+(AY+p[1]-cy).toFixed(3)).join(' ')+'Z';
+}
+function draw(local){const time=window.RecapTiming.toDesign(local),s=stateAt(time);s.zoom=1+0.9*spring(clamp((local-1.95)/.65),.74);const tx=AX-s.focusX*s.zoom-2550*window.RecapTiming.handoff(local),ty=AY-s.focusY*s.zoom,m='translate('+tx.toFixed(5)+' '+ty.toFixed(5)+') scale('+s.zoom.toFixed(6)+')';world.setAttribute('transform',m);white.setAttribute('transform',m);const d=blobPath(s);blob.setAttribute('d',d);clip.setAttribute('d',d);blob.style.opacity=time<4.6?'1':'0';white.style.opacity=time<4.6?'1':'0';window.__calendarState={time,anchorX:AX,anchorY:AY,...s};}
+const clock={time:0},tl=gsap.timeline({paused:true});
+tl.fromTo(clock,{time:0},{time:DURATION,duration:DURATION,ease:'none',onUpdate:()=>draw(clock.time)},0);
+draw(0);window.__timelines=window.__timelines||{};window.__timelines.calendar=tl;
+window.__calendarDebug={stateAt,draw,schedule,duration:DURATION};
+})();
+</script>
+</div>
+</template>

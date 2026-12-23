@@ -1,0 +1,27 @@
+{
+  "name": "year-recap-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "prepare": "node scripts/prepare.mjs",
+    "media": "node scripts/prepare.mjs",
+    "predev": "npm run media",
+    "dev": "hyperframes preview",
+    "preview": "hyperframes preview --background",
+    "prepreview": "npm run media",
+    "precheck": "npm run media",
+    "check": "hyperframes check",
+    "prerender": "npm run media",
+    "render": "hyperframes render --output renders/recap.mp4",
+    "verify": "node scripts/verify.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "hyperframes": "0.10.64",
+    "sharp": "0.35.5"
+  }
+}

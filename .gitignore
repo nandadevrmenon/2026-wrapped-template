@@ -1,0 +1,24 @@
+# Personal input media stays on the user's computer.
+my-media/**/*
+!my-media/**/
+!my-media/**/.gitkeep
+!my-media/README.md
+
+# Everything below can be regenerated.
+node_modules/
+assets/generated/
+assets/.preparing/
+/index.html
+/compositions/
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+.transcode-cache/
+.media/
+renders/
+preview/
+*.log
+.DS_Store
+.env
+.env.*
+*.zip

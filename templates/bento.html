@@ -1,0 +1,72 @@
+<template>
+<div id="bento-scene" data-composition-id="bento" data-width="1920" data-height="1080" data-duration="22.066666666666666">
+<style>
+@font-face{font-family:'Recap Sans';src:url('../assets/fonts/inter-400.woff2') format('woff2');font-weight:400;font-display:block}
+#bento-scene{position:absolute;inset:0;overflow:hidden;font-family:'Recap Sans',sans-serif}
+#bento-paper{position:absolute;inset:0;background:#f5f5ee}
+#bento-world{position:absolute;left:0;top:0;width:3840px;height:2160px;transform-origin:0 0}
+.bento-tile{position:absolute;overflow:hidden;border-radius:24px;background:transparent}
+.bento-tile img{width:100%;height:100%;object-fit:cover;display:block;border-radius:24px}
+#bento-entry{position:absolute;left:0;top:0;width:660px;height:880px;border-radius:26px;object-fit:cover;transform-origin:center}
+#bento-dark{position:absolute;inset:0;background:#17181b}
+#bento-pointer{position:absolute;left:0;top:0;width:228px;height:228px;transform-origin:center;filter:drop-shadow(0 6px 12px rgba(0,0,0,.12))}
+#bento-pointer svg{display:block;width:228px;height:228px;overflow:visible}
+#bento-year{position:absolute;inset:0;color:#f8f8f5}
+.bento-digit{position:absolute;top:400px;width:200px;height:280px;line-height:280px;font-size:250px;letter-spacing:-15px;text-align:center}
+#bento-two-a{left:630px}#bento-two-b{left:1080px}#bento-six{left:1300px}
+#bento-months{position:absolute;left:730px;top:345px;width:740px;text-align:center;font-size:28px;letter-spacing:8px;line-height:35px}
+#bento-hero{position:absolute;left:280px;top:340px;width:300px;height:400px;border-radius:24px;object-fit:contain;background:#e8e8df}
+#bento-final{position:absolute;inset:0;color:#262722;perspective:1000px}
+#bento-final-year{position:absolute;left:540px;top:350px;width:840px;height:280px;display:flex;font-size:260px;line-height:280px;font-variant-numeric:tabular-nums;letter-spacing:-12px;text-align:center}
+.bento-final-digit{position:relative;width:210px;height:280px;flex-shrink:0}
+#bento-final-last{position:relative;perspective:1000px}
+#bento-final-flip{position:absolute;inset:0;transform-style:preserve-3d}
+.bento-final-face{position:absolute;inset:0;backface-visibility:hidden}
+#bento-final-seven{clip-path:inset(100% 0 0 0)}
+#bento-final-caption{position:absolute;left:0;top:660px;width:1920px;text-align:center;font-size:44px;line-height:58px;letter-spacing:-.7px}
+</style>
+<div id="bento-paper"></div><div id="bento-world" data-layout-allow-overflow="true">{{WALL_TILES}}</div>
+<img id="bento-entry" src="../assets/generated/month-12.jpg" alt="December memory carried into bento">
+<div id="bento-pointer" data-layout-ignore="true"><svg viewBox="0 0 228 228" aria-label="Rounded red pointer becoming the zero in 2026"><path id="bento-pointer-shape" d="M39 15 Q23 4 24 26 L27 134 Q27 154 40 151 Q47 149 53 137 L68 117 Q77 105 93 105 L130 105 Q151 105 149 91 Q148 83 138 77 L47 20 Q42 16 39 15 Z" fill="{{ACCENT}}" stroke="#f8f8f5" stroke-width="0" stroke-linejoin="round"/></svg></div>
+<div id="bento-final"><div id="bento-final-year">{{YEAR_DIGITS}}</div><div id="bento-final-caption">{{ENDING_MESSAGE}}</div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),set=gsap.set,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p,smooth=x=>{const p=clamp(x);return p*p*p*(p*(p*6-15)+10)},phase=(t,a,b)=>smooth((t-a)/(b-a));
+const world=$('bento-world'),pointer=$('bento-pointer'),shape=$('bento-pointer-shape');
+// Rounded pointer / circle morph uses the Registry magnetic-cursor's shared approach/morph principle.
+const length=shape.getTotalLength(),samples=Array.from({length:96},(_,i)=>{const p=shape.getPointAtLength(length*i/96);return{x:p.x*1.425,y:p.y*1.425}}),angle=Math.atan2(samples[0].y-114,samples[0].x-114);
+const direction=Math.sign(samples.reduce((sum,p,i)=>{const q=samples[(i+1)%samples.length];return sum+p.x*q.y-q.x*p.y},0));
+const stations=[[960, 540.0], [2880, 540.0], [2880, 1620.0], [960, 1620.0]];
+// Quintic ease-in/out with a bounded recoil at each curved camera station.
+function camera(u){
+ const s=clamp(u)*(stations.length-1),i=Math.min(stations.length-2,Math.floor(s)),q=s-i,p=q*q*q*(q*(q*6-15)+10)-.28*Math.sin(2*Math.PI*q)*Math.pow(Math.sin(Math.PI*q),2),a=stations[Math.max(0,i-1)],b=stations[i],c=stations[i+1],d=stations[Math.min(stations.length-1,i+2)];
+ const value=k=>.5*((2*b[k])+(-a[k]+c[k])*p+(2*a[k]-5*b[k]+4*c[k]-d[k])*p*p+(-a[k]+3*b[k]-3*c[k]+d[k])*p*p*p);
+ return{x:value(0),y:value(1)};
+}
+const anchor={{ANCHOR_JSON}};
+const edge={"x": 1051.8181818181818, "y": 1661.8674986953224};
+function draw(t){
+ const arrival=phase(t,0,.85),u=clamp((t-1.6)/15.1),cam=camera(u),settle=phase(t,16.7,17.7),morph=phase(t,17.7,17.88),centre=phase(t,16.7,17.7),burst=phase(t,17.94,18.22);
+ const rotation=Math.sin(u*Math.PI*4)*1.1*(1-settle),scale=.98+.025*Math.sin(u*Math.PI*3),rad=rotation*Math.PI/180;
+ cam.x=mix(cam.x,edge.x,settle);cam.y=mix(cam.y,edge.y,settle);
+ const travel=phase(t,0,1.6),startScale=660/anchor.w,viewScale=mix(startScale,scale,travel),viewRotation=rotation*travel;
+ const tx=mix(500-(anchor.x+anchor.w/2)*startScale,960-scale*(cam.x*Math.cos(rad)-cam.y*Math.sin(rad)),travel),ty=mix(540-(anchor.y+anchor.h/2)*startScale,540-scale*(cam.x*Math.sin(rad)+cam.y*Math.cos(rad)),travel);
+ set($('bento-paper'),{opacity:arrival});set(world,{x:tx,y:ty,scale:viewScale,rotation:viewRotation,opacity:arrival*(1-phase(t,18.22,18.35))});
+ const entryX=tx+(anchor.x+anchor.w/2)*viewScale,entryY=ty+(anchor.y+anchor.h/2)*viewScale;
+ set($('bento-entry'),{x:entryX-330,y:entryY-440,scaleX:anchor.w*viewScale/660,scaleY:anchor.h*viewScale/880,opacity:1-phase(t,1.45,1.6),borderRadius:mix(33,24*660/anchor.w,travel)+'px / '+mix(44,24*880/anchor.h,travel)+'px'});
+ set($('bento-tile-0'),{opacity:t>=1.45?1:0});
+ let px=960+280*Math.sin(u*Math.PI*3.2),py=540+155*Math.sin(u*Math.PI*4.4+.6);
+ px=mix(px,960,centre);py=mix(py,540,centre);
+ const pop=window.RecapMotion.spring(clamp((t-.7)/.6),.78),size=mix(.18,8/110.5,morph)*pop*(1+190*burst);
+ set(pointer,{x:px-114,y:py-114,scale:size,rotation:(-10+12*Math.sin(u*Math.PI*4))*(1-morph),opacity:phase(t,.7,1.1)});
+ const d=samples.map((p,i)=>{const a=angle+direction*i/96*Math.PI*2,x=mix(p.x,114+110.5*Math.cos(a),morph),y=mix(p.y,114+110.5*Math.sin(a),morph);return(i?'L':'M')+x.toFixed(3)+','+y.toFixed(3)}).join(' ')+'Z';
+ shape.setAttribute('d',d);shape.setAttribute('stroke-width','0');
+ const year=phase(t,18.316666666666666,18.483333333333334),flip=phase(t,19.066666666666666,19.646666666666665),caption=phase(t,19.666666666666668,19.916666666666668);
+ // Registry clip-wipe principle, rotated upward with complementary masks.
+ set($('bento-final'),{opacity:year});set(Array.from(document.querySelectorAll('.bento-year-before')),{opacity:flip<1?1:0,clipPath:'inset(0 0 '+(100*flip)+'% 0)'});set(Array.from(document.querySelectorAll('.bento-year-after')),{opacity:flip>0?1:0,clipPath:'inset('+(100*(1-flip))+'% 0 0 0)'});set($('bento-final-caption'),{opacity:caption,y:10*(1-caption)});
+ window.__bentoState={time:t,camera:cam,progress:u,pointer:{x:px,y:py,morph,size,burst},endingEdge:edge,visiblePhotos:55,yearFlip:flip,caption,handoff:{source:anchor.source,x:entryX,y:entryY,w:anchor.w*viewScale,h:anchor.h*viewScale}};
+}
+const clock={time:0},tl=gsap.timeline({paused:true});tl.fromTo(clock,{time:0},{time:22.066666666666666,duration:22.066666666666666,ease:'none',onUpdate:()=>draw(clock.time)},0);draw(0);window.__timelines=window.__timelines||{};window.__timelines.bento=tl;
+window.__bentoCamera=camera;
+})();
+</script></div></template>

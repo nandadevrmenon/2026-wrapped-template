@@ -1,0 +1,11 @@
+{
+  "year": 2026,
+  "endingMessage": "Looking forward to it",
+  "featureCaption": "A year to remember",
+  "accentColor": "#ee3217",
+  "music": {
+    "file": "assets/audio/default-music.mp3",
+    "startSeconds": 50,
+    "volume": 0.55
+  }
+}

@@ -1,0 +1,94 @@
+<template>
+<div id="memories-scene" data-composition-id="memories" data-width="1920" data-height="1080" data-duration="12.183333333333334">
+<style>
+@font-face{font-family:'Recap Sans';src:url('../assets/fonts/inter-400.woff2') format('woff2');font-weight:400;font-display:block}
+#memories-scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;font-family:'Recap Sans',sans-serif;color:#262722;perspective:1500px}
+#memories-card{position:absolute;left:0;top:0;width:1020px;height:1260px;transform-origin:50% 50%;perspective:4500px}
+#memories-flip{position:absolute;inset:0;transform-style:preserve-3d}
+.memories-face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;border-radius:32px}
+#memories-front{background:{{ACCENT}}}
+#memories-back{transform:rotateY(180deg);background:#e5e5dc}
+.memories-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform-origin:center}
+#memories-flash{position:absolute;left:0;top:0;width:340px;height:420px;transform-origin:center;border-radius:26px;background:#fffaf2;opacity:0;pointer-events:none}
+#memories-number{position:absolute;left:850px;top:675px;width:220px;height:110px;text-align:center;line-height:110px;font-size:91.2px;font-weight:400;color:#fffaf2}
+#memories-panel{position:absolute;left:0;top:0;width:980px;height:900px;border-radius:30px;background:#191a1e;color:#f8f8f5;overflow:hidden;transform-origin:center}
+#memories-year{position:absolute;left:30px;top:29px;font-size:34px;line-height:44px;color:#c5c6cb}
+#memories-list-window{position:absolute;left:24px;right:24px;top:104px;height:760px;overflow:hidden;border-radius:14px}
+#memories-rows{position:absolute;left:0;top:0;width:932px;height:1824px}
+.memories-row{position:absolute;left:0;width:932px;height:152px;box-sizing:border-box;display:flex;align-items:center;padding:0 16px;gap:26px}
+.memories-row img{width:112px;height:112px;object-fit:cover;border-radius:15px;flex-shrink:0}
+.memories-label{font-size:44px;line-height:53px}
+.memories-small-year{font-size:28px;line-height:31px;color:#d8d9de}
+#memories-selection{position:absolute;left:0;top:0;width:932px;height:142px;border-radius:13px;background:#555760}
+#memories-place{position:absolute;left:930px;top:428px;width:650px;opacity:0}
+#memories-place h1{font-size:100px;font-weight:400;line-height:1.15;letter-spacing:-3px;margin:0 0 18px}
+#memories-place p{font-size:36px;line-height:46px;margin:0 0 24px;color:#74776e}
+#memories-saved{display:flex;align-items:center;gap:12px;width:145px;border-radius:30px;background:#24252a;color:#f8f8f5;font-size:28px;line-height:34px;padding:10px 19px}
+#memories-saved svg{width:17px;height:24px;fill:#e2c34b;flex-shrink:0}
+</style>
+<div id="memories-panel" data-layout-allow-overflow="true">
+  <div id="memories-year">{{YEAR}}</div>
+  <div id="memories-list-window" data-layout-allow-overflow="true">
+    <div id="memories-selection"></div><div id="memories-rows">{{MONTH_ROWS}}</div>
+  </div>
+</div>
+<div id="memories-place"><h1>December</h1><p>{{FEATURE_CAPTION}}</p><div id="memories-saved"><svg viewBox="0 0 17 24" aria-label="Bookmark"><path d="M1 1h15v22l-7.5-5L1 23z"/></svg>Saved</div></div>
+<div id="memories-card"><div id="memories-flip"><div id="memories-front" class="memories-face"></div><div id="memories-back" class="memories-face">{{MEDIA_ELEMENTS}}</div></div></div>
+<div id="memories-flash" data-layout-ignore="true"></div>
+<div id="memories-number" data-layout-ignore="true">31</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id),set=gsap.set;
+const card=$('memories-card'),flip=$('memories-flip'),front=$('memories-front'),back=$('memories-back'),number=$('memories-number'),panel=$('memories-panel'),rows=$('memories-rows'),selection=$('memories-selection'),place=$('memories-place');
+const media={{MEDIA_JSON}},events=[{"month": 0, "slot": 0, "start": 4.6, "end": 5.266666666666667}, {"month": 1, "slot": 0, "start": 5.266666666666667, "end": 5.933333333333334}, {"month": 2, "slot": 0, "start": 5.933333333333334, "end": 6.6}, {"month": 3, "slot": 0, "start": 6.6, "end": 7.266666666666667}, {"month": 4, "slot": 0, "start": 7.266666666666667, "end": 7.933333333333334}, {"month": 5, "slot": 0, "start": 7.933333333333334, "end": 8.6}, {"month": 6, "slot": 0, "start": 8.6, "end": 9.266666666666667}, {"month": 7, "slot": 0, "start": 9.266666666666667, "end": 9.933333333333334}, {"month": 8, "slot": 0, "start": 9.933333333333334, "end": 10.6}, {"month": 9, "slot": 0, "start": 10.6, "end": 11.266666666666667}, {"month": 10, "slot": 0, "start": 11.266666666666667, "end": 11.933333333333334}, {"month": 11, "slot": 0, "start": 11.933333333333334, "end": 12.6}];
+const photos=media.map((_,i)=>$('memories-media-'+i));
+const clamp=v=>Math.max(0,Math.min(1,v)),smooth=p=>p*p*p*(p*(p*6-15)+10),phase=(t,a,b)=>smooth(clamp((t-a)/(b-a))),mix=(a,b,p)=>a+(b-a)*p,spring=window.RecapMotion.spring,move=(t,a,b,d=.67)=>spring(clamp((t-a)/(b-a)),d);
+function pose(el,cx,cy,w,h,bw,bh){set(el,{x:cx-bw/2,y:cy-bh/2,scaleX:w/bw,scaleY:h/bh});}
+function crop(el,sx,sy){const u=Math.max(sx,sy);set(el,{scaleX:u/sx,scaleY:u/sy});}
+// One shared beat event owns image, flash and month selection. Two consecutive beats per month.
+const monthEvents=events.filter(e=>e.slot===0),monthRows=Array.from(rows.children),flashLayer=$('memories-flash');
+function memoryEventAt(time){let event=events[0];for(const candidate of events){if(candidate.start<=time+1e-7)event=candidate;else break;}return event;}
+// Full source aspect ratio: a landscape memory gets a landscape card.
+function photoSize(i){const a=media[i],scale=Math.min(660/a.width,900/a.height);return {w:a.width*scale,h:a.height*scale};}
+function draw(local){
+ const musicTime=local+2.6,t=window.RecapTiming.toDesign(musicTime),morph=move(t,4.6,6.30,.72),turn=morph,dock=window.RecapTiming.handoffSpring(musicTime),feature=move(t,15.92,16.75,.78),grid=move(t,18.3,19.3,.78),title=move(t,20.72,21.6,.74);
+ const event=memoryEventAt(musicTime),index=event.month,age=Math.max(0,musicTime-event.start),monthAge=Math.max(0,musicTime-monthEvents[index].start),prev=Math.max(0,index-1),mp=move(monthAge,0,.30,.78);
+ const browsing=musicTime>=events[0].start&&musicTime<12.6;
+ const imageIndex=musicTime<events[0].start?0:musicTime>=12.6?11:index;
+ const hasTransition=browsing&&imageIndex>0;
+ const incomingY=hasTransition?32*(1-move(age,0,.22,.80)):0;
+ const frame=photoSize(imageIndex),featured=photoSize(11);
+ let cx=mix(960,1470,dock),cy=mix(mix(730,640,morph),540,dock),w=mix(mix(163.4,480,morph),frame.w,dock),h=mix(mix(163.4,600,morph),frame.h,dock);
+ cx=mix(cx,500,feature);w=mix(w,featured.w,feature);h=mix(h,featured.h,feature);
+
+ // Move the card itself on each cut, keeping the complete photo inside its border.
+ const cardY=cy+incomingY;
+ pose(card,cx,cardY,w,h,1020,1260);set(flip,{rotationY:180*turn});
+ const radius=mix(50,5.0,morph)+'%';set([front,back],{borderRadius:radius});set(number,{y:-90*morph,rotationY:180*turn,transformPerspective:1500,opacity:(1-phase(t,4.6,4.82))*Math.max(0,Math.cos(Math.PI*turn))});
+ const px=mix(2480,620,dock);
+ // A rigid slide: text and thumbnails stay at their authored scale throughout.
+ pose(panel,px,540,980,900,980,900);set(panel,{opacity:1-clamp(feature)});
+ const scroll=mix(Math.min(7,Math.max(0,prev-2)),Math.min(7,Math.max(0,index-2)),mp)*152;
+ set(rows,{y:-scroll});set(selection,{y:index*152-scroll+5});
+ monthRows.forEach((row,i)=>row.setAttribute('aria-current',i===index?'true':'false'));
+ photos.forEach((im,i)=>{
+  const nw=im.naturalWidth||im.videoWidth||media[i].width,nh=im.naturalHeight||im.videoHeight||media[i].height;
+  const cover=Math.max(w/nw,h/nh);
+  set(im,{opacity:i===imageIndex?1:0,scaleX:cover*nw/w,scaleY:cover*nh/h,y:0});
+  im.dataset.active=String(i===imageIndex);im.dataset.month=String(index);
+ });
+ // The flash is outside the clipped photo and spans both departing/arriving shapes.
+ const previousFrame=photoSize(Math.max(0,imageIndex-1)),flashW=Math.max(frame.w,previousFrame.w)+56,flashH=Math.max(frame.h,previousFrame.h)+56;
+ const flashOpacity=hasTransition?.68*(1-phase(age,0,.105)):0;
+ pose(flashLayer,cx,cardY,flashW,flashH,340,420);set(flashLayer,{opacity:flashOpacity});
+ set(place,{opacity:clamp(feature)*(1-phase(t,18.3,18.55)),x:50*(1-feature)});
+ set(card,{opacity:1-phase(t,18.3,19.3)});
+ window.__memoriesState={time:musicTime,designTime:t,month:index,slot:event.slot,photo:imageIndex,selectedChangeAt:monthEvents[index].start,imageChangeAt:event.start,incomingY,flashOpacity,flash:{w:flashW,h:flashH},scroll,panel:{cx:px,scaleX:1,scaleY:1},card:{cx,cy:cardY,w,h},turn};
+}
+
+const clock={time:0},tl=gsap.timeline({paused:true});tl.fromTo(clock,{time:0},{time:12.183333333333334,duration:12.183333333333334,ease:'none',onUpdate:()=>draw(clock.time)},0);draw(0);window.__timelines=window.__timelines||{};window.__timelines.memories=tl;
+})();
+</script>
+</div>
+</template>
